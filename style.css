@@ -314,3 +314,20 @@ nav a{margin-left:22px;letter-spacing:.16em;white-space:nowrap}
 .gcard span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:500}
 .phero p{max-width:640px}
 @media(max-width:700px){.fcols{grid-template-columns:1fr}}
+
+/* === Product grid: 4-up cards (Aqueria-style) === */
+.pgrid,.pgrid.g3,.pgrid.g4{grid-template-columns:repeat(4,1fr);gap:24px 20px;margin-top:20px}
+.prod{background:#f2f2f2;border:0;border-radius:12px;padding:0;gap:0;overflow:hidden;box-shadow:none;transform:none;display:flex;flex-direction:column}
+.prod:hover{box-shadow:0 10px 26px rgba(0,0,0,.10);transform:translateY(-2px)}
+.prod .pimg{background:#fff;margin:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prod .pimg img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+.prod:hover .pimg img{transform:scale(1.04)}
+.prod .ptop{padding:14px 14px 0;order:2}
+.prod small{font-size:11px;letter-spacing:.02em;text-transform:none;color:#555;font-weight:400}
+.prod .store{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#777}
+.prod h3{order:3;font-family:inherit;font-size:15px;font-weight:600;line-height:1.35;padding:4px 14px 0;min-height:4.1em;color:#222}
+.prod p{order:4;font-size:12.5px;line-height:1.45;color:#666;padding:6px 14px 14px;flex:1}
+.prod .buy{order:5;margin:0;border-radius:0 0 12px 12px;background:#2b2b2b;padding:14px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.prod .buy:hover{background:var(--rose)}
+@media(max-width:1100px){.pgrid,.pgrid.g3,.pgrid.g4{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.pgrid,.pgrid.g3,.pgrid.g4{grid-template-columns:repeat(2,1fr);gap:16px 10px}.prod h3{font-size:13.5px;min-height:5em}.prod p{display:none}.prod .ptop{padding:10px 10px 0}.prod h3{padding:4px 10px 12px}}
