@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="p:domain_verify" content="22573afec72f19050c49a3e690fdffe6"/>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face Shape Quiz: Which Bangs Suit You? | Self Care Picks</title>
+<meta name="description" content="Answer 3 quick questions to find your face shape and the bangs that suit it, with product picks to style them."><link rel="canonical" href="https://selfcarepicks.github.io/face-shape-bangs-quiz.html"><meta property="og:site_name" content="Self Care Picks"><meta property="og:type" content="website"><meta property="og:title" content="Face Shape Quiz: Which Bangs Suit You?"><meta property="og:description" content="3 quick questions to find the bangs that suit your face shape."><meta property="og:url" content="https://selfcarepicks.github.io/face-shape-bangs-quiz.html"><meta property="og:image" content="https://selfcarepicks.github.io/p-serum.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+<script data-goatcounter="https://selfcarepicks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div class="topbar">Hand-picked self care products &middot; Shop on Nykaa, Flipkart &amp; more</div>
+<header><a class="brand" href="index.html">Self Care</a>
+<nav><a href="skincare.html">Skincare</a><a href="hair.html">Hair Care</a><a href="makeup.html">Makeup</a><a href="workouts.html">Fitness &amp; Wellness</a><a href="food.html">Food &amp; Drinks</a><a href="quotes.html">Planners</a><a href="products.html">All Picks</a><a href="guides.html">Guides</a></nav><button class="burger" type="button" aria-label="Open menu" aria-expanded="false">Menu</button></header>
+<div class="crumbs"><a href="index.html">Home</a> &rsaquo; Face Shape Quiz</div>
+<div class="disc"><b>Affiliate disclosure:</b> product buttons are affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Price and stock are shown on the store's site.</div>
+<main class="plist"><h2 class="gh">Which Bangs Suit Your Face Shape?</h2>
+<p style="max-width:640px;margin:0 0 18px">Answer 3 quick questions. Look in a mirror with your hair pulled back. Takes 30 seconds.</p>
+<div id="quiz" style="max-width:640px"></div>
+<div id="result" style="display:none;max-width:900px"></div>
+<style>
+#quiz .q{background:#fff;border-radius:14px;padding:20px;margin:0 0 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+#quiz h3,#result h3{margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid #d9c6bd;background:#faf5f1;border-radius:10px;font:inherit;cursor:pointer}
+.opt:hover,.opt.on{background:#f1ddd3;border-color:#b98f7d}
+.rbox{background:#fff;border-radius:14px;padding:22px;margin:0 0 18px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.again{margin-top:10px;padding:10px 18px;border:1px solid #b98f7d;background:transparent;border-radius:999px;font:inherit;cursor:pointer}
+</style>
+<script>
+var Q=[
+{t:"1. How long is your face compared to its width?",o:[["Clearly longer than wide","long"],["About equal length and width","equal"],["A bit longer than wide","oval"]]},
+{t:"2. Where is your face widest?",o:[["Forehead","forehead"],["Cheekbones","cheek"],["Jaw","jaw"],["Forehead, cheekbones and jaw look about the same","same"]]},
+{t:"3. What does your jawline look like?",o:[["Soft and rounded","round"],["Strong and angular","angular"],["Narrow, pointed chin","pointed"],["Gently curved","curved"]]}
+];
+var R={
+oval:{n:"Oval",b:"Almost any bangs work. Try curtain bangs or soft side-swept bangs.",w:"Keep them light so your balanced proportions show."},
+round:{n:"Round",b:"Long side-swept bangs or curtain bangs that open at the sides.",w:"Avoid short, blunt bangs, which make the face look wider."},
+square:{n:"Square",b:"Wispy bangs or soft curtain bangs to soften the jaw.",w:"Avoid heavy straight-across bangs."},
+heart:{n:"Heart",b:"Side-swept bangs or long wispy bangs that sit around the cheekbones.",w:"Avoid very short bangs, which emphasise a wide forehead."},
+long:{n:"Long",b:"Full, straight or soft curtain bangs shorten the look of a long face.",w:"Avoid very long, centre-parted styles that add length."}
+};
+var A=[];
+function show(i){
+ var d=document.getElementById('quiz');
+ if(i>=Q.length){done();return;}
+ var h='<div class="q"><h3>'+Q[i].t+'</h3>';
+ Q[i].o.forEach(function(o){h+='<button class="opt" data-v="'+o[1]+'">'+o[0]+'</button>';});
+ d.innerHTML=h+'</div>';
+ [].forEach.call(d.querySelectorAll('.opt'),function(b){b.onclick=function(){A.push(b.getAttribute('data-v'));show(i+1);};});
+}
+function shape(){
+ var a=A[0],w=A[1],j=A[2];
+ if(a=="long")return "long";
+ if(w=="forehead"||j=="pointed")return "heart";
+ if(w=="jaw"&&j=="angular")return "square";
+ if(a=="equal"&&(j=="round"||w=="cheek"))return "round";
+ if(a=="equal"&&j=="angular")return "square";
+ if(j=="round"&&w!="same")return "round";
+ return "oval";
+}
+function done(){
+ var s=R[shape()];
+ document.getElementById('quiz').style.display='none';
+ var r=document.getElementById('result');r.style.display='block';
+ r.innerHTML='<div class="rbox"><h3>Your face shape looks '+s.n+'</h3><p><b>Bangs to try:</b> '+s.b+'</p><p><b>Keep in mind:</b> '+s.w+'</p><p style="font-size:.9em;opacity:.75">This is a general guide, not a rule. Try the style on with a hair app or ask your stylist.</p><button class="again" onclick="location.reload()">Take the quiz again</button></div>'+
+ '<h3 class="gh">Picks to style and keep your bangs smooth</h3><div class="pgrid">'+
+ '<div class="prod"><div class="pimg"><img src="https://selfcarepicks.github.io/p-serum.jpg" alt="Biolage Smooth Proof Anti-Frizz Hair Serum"></div><div class="ptop"><small>Hair care</small><span class="store">Nykaa</span></div><h3>Biolage Smooth Proof Anti-Frizz Hair Serum</h3><p>An anti-frizz serum to tame flyaways and fringe. Around &#8377;347 (check the store for today\'s price).</p><a class="buy" href="https://bitli.in/CtxPVpR" target="_blank" rel="sponsored noopener">View on Nykaa &rarr;</a></div>'+
+ '<div class="prod"><div class="pimg"><img src="https://selfcarepicks.github.io/p-heat-spray.jpg" alt="BBLUNT Hot Shot Heat Protection Hair Mist"></div><div class="ptop"><small>Hair care</small><span class="store">Nykaa</span></div><h3>BBLUNT Hot Shot Heat Protection Hair Mist</h3><p>A heat protection mist to use before blow-drying or straightening bangs. Around &#8377;439 (check the store for today\'s price).</p><a class="buy" href="https://bitli.in/EtjV61W" target="_blank" rel="sponsored noopener">View on Nykaa &rarr;</a></div>'+
+ '<div class="prod"><div class="pimg"><img src="https://selfcarepicks.github.io/p-comb.jpg" alt="VEGA round brush"></div><div class="ptop"><small>Hair care</small><span class="store">Nykaa</span></div><h3>VEGA R3-RB Round Brush</h3><p>A round brush to blow-dry bangs with a soft curve. Around &#8377;189 (check the store for today\'s price).</p><a class="buy" href="https://bitli.in/9InS4FQ" target="_blank" rel="sponsored noopener">View on Nykaa &rarr;</a></div></div>';
+ window.scrollTo(0,0);
+}
+show(0);
+</script></main>
+<footer><p>Product buttons are affiliate links, which cost you nothing extra. This site is independent and is not affiliated with any brand, Nykaa or Flipkart. Product pictures are illustrative. <a href="privacy.html">Privacy</a> &middot; <a href="about.html">About</a></p></footer>
+<script src="main.js?v=15"></script>
+</body></html>
