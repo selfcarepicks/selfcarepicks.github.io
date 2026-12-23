@@ -394,5 +394,5 @@ input,select,textarea{background:#171316;color:#efe7e2;border-color:#2c2527}
 /* airy sections */
 section{padding-top:120px;padding-bottom:120px}
 .catc span{letter-spacing:.14em}
-.float-card:before{background:url(dewy.jpg) center/cover}
-.float-card.two:before{background:url(hair.jpg) center 30%/cover}
+.float-card:before{background:url(https://images.unsplash.com/photo-1787569499510-ef18cc7ba7a5?fm=jpg&q=80&w=1000&auto=format&fit=crop) center/cover}
+.float-card.two:before{background:url(https://images.unsplash.com/photo-1680821371561-80c19ea9bc55?fm=jpg&q=80&w=1000&auto=format&fit=crop) center 30%/cover}
